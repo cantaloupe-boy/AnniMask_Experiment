@@ -1,0 +1,69 @@
+=== 联邦学习安全聚合协议开销统计 ===
+
+【1.单个客户端计算开销】
+计算邻居计算开销: （对应终端日志输出的Compute Neighbors Time，单位保持一致）
+添加掩码计算开销: （对应终端日志输出的Apply Individual Mask Time，单位保持一致）
+自掩码种子加密计算开销: （对应终端日志输出的Encrypt Individual Mask Time，单位保持一致）
+成对掩码种子加密计算开销: （对应终端日志输出的Encrypt Pairwise Mask Time，单位保持一致）
+签名成对掩码种子计算开销: （对应终端日志输出的Sign Pairwise Mask Time，单位保持一致）
+单个客户端总计算开销: （对应终端日志输出客户端的Total Computation Time，单位保持一致）
+
+【2.单个解密者计算开销】
+对req签名和验证计算开销:（对应终端日志输出的Sign Verify Req Time，单位保持一致）
+解密自掩码密文计算开销:（对应终端日志输出的Decrypt Individual Share Time，单位保持一致）
+解密成对掩码密文计算开销:（对应终端日志输出的Decrypt Pairwise Seed Time，单位保持一致）
+单个解密者总计算开销：（对应终端日志输出解密者的Total Computation Time，单位保持一致）
+
+【3.单个服务器计算开销】
+聚合掩码后的梯度计算开销:（对应终端日志输出解密者的Aggregate Time，单位保持一致）
+构造req请求计算开销:（对应终端日志输出解密者的Construct Req Time，单位保持一致）
+恢复自掩码种子计算开销:（对应终端日志输出解密者的Reconstruct Individual Seed Time，单位保持一致）
+解密成对掩码种子计算开销：（对应终端日志输出解密者的Decrypt Pairwise Seed Time，单位保持一致）
+计算自掩码（PRG）计算开销：（对应终端日志输出解密者的Compute Individual Mask Time，单位保持一致）
+计算成对掩码（PRG）计算开销：（对应终端日志输出解密者的Compute Pairwise Mask Time，单位保持一致）
+聚合去掩码后梯度计算开销：（对应终端日志输出解密者的Unmask Aggregate Time，单位保持一致）
+服务器总计算开销:（对应终端日志输出服务器的Total Computation Time，单位保持一致）
+
+【4.协议运行计算开销】
+总计算开销:（对应终端日志输出计算开销的Total Protocol Computation Cost，单位保持一致）
+
+【5.单个客户端通信开销】
+梯度加掩码后数据量:（对应终端日志输出客户端的Masked Gradients Upload，单位保持一致）
+加密自掩码种子数据量:（对应终端日志输出客户端的Encrypted Self-Mask Seed，单位保持一致）
+加密成对掩码种子数据量:（对应终端日志输出客户端的Encrypted Pairwise Seeds，单位保持一致）
+接受聚合后的梯度数据量:（对应终端日志输出客户端的Aggregated Gradients Download，单位保持一致）
+成对掩码种子签名数据量:（对应终端日志输出客户端的Pairwise Seed Signatures，单位保持一致）
+单个客户端总通信开销:（对应终端日志输出客户端的Total Communication Cost，单位保持一致）
+
+【6.单个解密者通信开销】
+接收服务器req请求数据量:（对应终端日志输出解密者的Received Reconstruction Requests，单位保持一致）
+对其他解密者收发签名数据量:（对应终端日志输出解密者的Signatures Exchanged (Sent + Recv)，单位保持一致）
+发送给服务器解密后的自掩码与成对掩码数据量:（对应终端日志输出解密者的Decrypted Shares Sent (Individual + Pairwise)，单位保持一致）
+单个解密者总通信开销:（对应终端日志输出解密者的Total Communication Cost，单位保持一致）
+
+【7.单个服务器通信开销】
+接收所有客户端加掩码后的梯度总和数据量:（对应终端日志输出服务器的Server RX Masked Gradients，单位保持一致）
+接收所有客户端掩码种子密文总和数据量:（对应终端日志输出服务器的Server RX Encrypted Seeds，单位保持一致）
+接受所有客户端对成对掩码种子签名总和数据量:（对应终端日志输出服务器的Server RX Signatures，单位保持一致）
+发送给所有客户端聚合的梯度数据量:（对应终端日志输出服务器的Server TX Aggregated Gradients，单位保持一致）
+发送给所有解密者req请求的数据量：（对应终端日志输出服务器的Server TX Requests，单位保持一致）
+接受所有解密者发送的解密后的自掩码与成对掩码数据量：（对应终端日志输出服务器的Server RX Decrypted Shares，单位保持一致）
+S1服务器总通信开销数据量:（对应终端日志输出服务器的Total Communication Cost，单位保持一致）
+
+【8.协议运行通信开销】
+总通信开销:（对应终端日志输出通信开销的Total Protocol Communication Cost，单位保持一致）
+
+【9.准确率与损失值测试结果】
+训练准确率:对应最后一轮训练训练准确率
+训练损失值:对应最后一轮训练训练损失值
+测试准确率:对应最后一轮训练测试准确率
+测试损失值:对应最后一轮训练测试损失值
+
+【10.实验配置】
+本地训练轮数: （对应option.py文件中的local_ep参数）
+本地批量大小: （对应option.py文件中的local_bs参数）
+学习率: （对应option.py文件中的lr参数）
+SGD动量:（对应option.py文件中的momentum参数）
+客户端数量: （对应option.py文件中的num_users参数减去解密者个数）
+掉线率:（对应option.py文件中的dropout_rate参数）
+总训练轮数: （对应option.py文件中的epochs参数）
